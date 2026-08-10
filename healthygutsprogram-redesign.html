@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Здоровое пищеварение — счастливый Я | Кундалини-йога с Наталией</title>
+<meta name="description" content="Авторская индивидуальная онлайн-программа Кундалини-йоги «Здоровое пищеварение — счастливый Я». Занятия 1:1 в Zoom.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #fbf8f4;
+    --bg-soft: #f2ece2;
+    --card: #ffffff;
+    --line: rgba(28,26,23,0.09);
+    --ink: #1c1a17;
+    --ink-dim: #5b564d;
+    --ink-mute: #6f6a5f;
+    --accent: #c9714a;
+    --accent-2: #5f7a54;
+    --glass-bg: linear-gradient(155deg, rgba(255,255,255,0.22), rgba(255,255,255,0.06));
+    --glass-line: rgba(255,255,255,0.35);
+    --radius: 28px;
+    --maxw: 1180px;
+    --pad: clamp(20px, 5vw, 64px);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Plus Jakarta Sans', system-ui, sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    position:relative;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;}
+  .container{max-width:var(--maxw);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad);}
+  h1,h2,h3{font-family:'Instrument Serif', serif;font-weight:400;margin:0;letter-spacing:0;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:9px;font-size:11.5px;letter-spacing:0.18em;
+    text-transform:uppercase;color:var(--accent);font-weight:600;
+  }
+  .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none;box-shadow:0 0 10px 2px rgba(201,113,74,0.45);}
+
+  /* soft ambient blobs */
+  .blob{position:absolute;border-radius:50%;filter:blur(100px);pointer-events:none;z-index:0;}
+  .blob-a{width:460px;height:460px;background:var(--accent);top:-140px;right:-120px;opacity:0.14;animation:blobFloat 22s ease-in-out infinite;}
+  .blob-b{width:420px;height:420px;background:var(--accent-2);bottom:-160px;left:-120px;opacity:0.12;animation:blobFloat 26s ease-in-out infinite reverse;}
+  @keyframes blobFloat{
+    0%{transform:translate(0,0) scale(1);}
+    50%{transform:translate(4%,3%) scale(1.08);}
+    100%{transform:translate(0,0) scale(1);}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .blob-a,.blob-b{animation:none;}
+  }
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:15px 30px;border-radius:100px;font-weight:600;font-size:15px;
+    text-decoration:none;border:1px solid transparent;cursor:pointer;
+    transition:transform .2s ease, box-shadow .2s ease, background .2s ease;white-space:nowrap;
+  }
+  .btn:active{transform:scale(0.97);}
+  .btn-primary{background:linear-gradient(135deg,#dc8a5f,var(--accent));color:#fff;box-shadow:0 12px 26px -8px rgba(201,113,74,0.45);}
+  .btn-primary:hover{box-shadow:0 16px 34px -6px rgba(201,113,74,0.55);transform:translateY(-1px);}
+  .btn-ghost{background:rgba(28,26,23,0.045);color:var(--ink);border-color:var(--line);}
+  .btn-ghost:hover{background:rgba(28,26,23,0.08);}
+
+  section{position:relative;z-index:1;}
+  .section-pad{padding:clamp(52px,8vw,112px) 0;}
+  .section-head{max-width:600px;margin-bottom:clamp(28px,5vw,44px);}
+  .section-head .eyebrow{margin-bottom:12px;}
+  .section-head h2{font-size:clamp(26px,3.6vw,38px);line-height:1.15;}
+  .section-head p{color:var(--ink-dim);font-size:15.5px;margin-top:12px;}
+
+  /* glass — reserved for cards floating on top of photos */
+  .glass{
+    position:relative;overflow:hidden;
+    background:var(--glass-bg);
+    backdrop-filter:blur(22px) saturate(180%);
+    -webkit-backdrop-filter:blur(22px) saturate(180%);
+    border:1px solid var(--glass-line);
+    border-radius:var(--radius);
+    box-shadow:0 24px 60px -20px rgba(20,16,12,0.45), inset 0 1px 0 rgba(255,255,255,0.25);
+  }
+  .glass::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(125deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 35%);
+  }
+
+  /* surface — flat-light cards for content off photos */
+  .surface{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:0 22px 46px -28px rgba(28,26,23,0.22), 0 2px 10px rgba(28,26,23,0.04);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .surface:hover{transform:translateY(-3px);box-shadow:0 28px 56px -26px rgba(28,26,23,0.26), 0 4px 14px rgba(28,26,23,0.06);}
+
+  /* ===== NAV ===== */
+  .nav-wrap{position:fixed;top:16px;left:0;right:0;z-index:100;display:flex;justify-content:center;padding:0 var(--pad);}
+  .nav{
+    width:100%;max-width:1120px;display:flex;align-items:center;justify-content:space-between;
+    padding:10px 10px 10px 22px;border-radius:100px;
+    background:rgba(255,255,255,0.6);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);
+    border:1px solid rgba(28,26,23,0.08);
+    transition:background .3s ease, box-shadow .3s ease;
+  }
+  .nav.scrolled{background:rgba(255,255,255,0.86);box-shadow:0 14px 34px -16px rgba(28,26,23,0.22);}
+  .nav-logo{font-family:'Instrument Serif', serif;font-size:18px;text-decoration:none;display:flex;flex-direction:column;line-height:1.15;color:var(--ink);}
+  .nav-logo b{font-weight:600;}
+  .nav-logo span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-mute);}
+  .nav-links{display:flex;gap:26px;list-style:none;margin:0;padding:0;}
+  .nav-links a{position:relative;text-decoration:none;font-size:14px;color:var(--ink-dim);transition:color .2s ease;}
+  .nav-links a::after{
+    content:"";position:absolute;left:0;bottom:-4px;width:0;height:1.5px;background:var(--accent);
+    transition:width .25s ease;
+  }
+  .nav-links a:hover{color:var(--ink);}
+  .nav-links a:hover::after{width:100%;}
+  .nav-right{display:flex;align-items:center;gap:14px;}
+  .burger{
+    display:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);
+    background:rgba(28,26,23,0.04);align-items:center;justify-content:center;cursor:pointer;
+  }
+  .burger span,.burger span::before,.burger span::after{
+    content:"";display:block;width:15px;height:1.5px;background:var(--ink);position:relative;transition:.25s ease;
+  }
+  .burger span::before{position:absolute;top:-5px;}
+  .burger span::after{position:absolute;top:5px;}
+  .mobile-panel{
+    position:fixed;inset:0;z-index:99;background:var(--bg);display:flex;flex-direction:column;
+    padding:110px var(--pad) 40px;gap:24px;transform:translateX(100%);transition:transform .35s ease;
+  }
+  .mobile-panel.open{transform:translateX(0);}
+  .mobile-panel a:not(.btn){font-family:'Instrument Serif',serif;font-size:24px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:14px;}
+  .mobile-panel a.btn{margin-top:8px;text-align:center;font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;}
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;
+    padding:150px var(--pad) 0;
+    overflow:hidden;
+  }
+  /* запасной пейзаж: рисуется всегда, виден если фото/видео не загрузились */
+  .hero-bg{
+    position:absolute;inset:0;z-index:0;
+    background:
+      radial-gradient(120% 80% at 70% 8%, rgba(255,196,148,0.35), transparent 55%),
+      linear-gradient(180deg, #2d4a63 0%, #4d6478 34%, #6b6a63 58%, #2a2a26 100%);
+  }
+  .hero-fallback{
+    position:absolute;inset:0;width:100%;height:100%;display:block;
+    object-fit:cover;
+  }
+  .hero-bg img,
+  .hero-bg video{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%;
+  }
+  .hero-bg video{
+    animation:heroPan 42s ease-in-out infinite alternate;
+    transform-origin:center 55%;
+    will-change:transform;
+    backface-visibility:hidden;
+    -webkit-backface-visibility:hidden;
+  }
+  @keyframes heroPan{
+    0%{transform:scale(1.05);}
+    100%{transform:scale(1.13);}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .hero-bg video{animation:none;}
+  }
+  .hero-bg::after{
+    content:"";position:absolute;inset:0;
+    background:
+      linear-gradient(rgba(0,0,0,0.13), rgba(0,0,0,0.13)),
+      linear-gradient(180deg, rgba(20,16,12,0.10) 0%, rgba(20,16,12,0.28) 45%, rgba(10,9,8,0.86) 100%);
+  }
+  .hero > *:not(.hero-bg):not(.hero-route){position:relative;z-index:1;}
+  .hero-route{
+    position:absolute;inset:0;z-index:0;pointer-events:none;
+    animation:routeFade 28s ease-in-out infinite;
+  }
+  .hero-route svg{width:100%;height:100%;display:block;}
+  /* мягкое свечение под линией */
+  .hero-route .trail-glow{
+    fill:none;
+    stroke:url(#trailGrad);
+    stroke-width:7;
+    stroke-linecap:round;
+    opacity:.22;
+    filter:blur(4px);
+  }
+  .hero-route .trail-dashed{
+    fill:none;
+    stroke:url(#trailGrad);
+    stroke-width:2.2;
+    stroke-linecap:round;
+    stroke-dasharray:8 12;
+    filter:drop-shadow(0 0 4px rgba(240,164,121,0.4));
+  }
+  .hero-route .trail-mask-path{
+    fill:none;
+    stroke:#fff;
+    stroke-width:12;
+    stroke-linecap:butt;
+    stroke-dasharray:100;
+  }
+  .hero-route .wp-core{
+    fill:#ffe9d6;
+    stroke:rgba(255,255,255,0.9);
+    stroke-width:1.2;
+    filter:drop-shadow(0 0 6px rgba(240,164,121,0.65));
+    transform-box:fill-box;transform-origin:center;
+    opacity:0;
+  }
+  .hero-route .wp-ring{
+    fill:none;
+    stroke:rgba(255,214,181,0.8);
+    stroke-width:1.5;
+    transform-box:fill-box;transform-origin:center;
+    opacity:0;
+  }
+  .hero-route .wp1 .wp-core{animation:corePop 28s cubic-bezier(.34,1.56,.64,1) infinite;animation-delay:0s;}
+  .hero-route .wp2 .wp-core{animation:corePop2 28s cubic-bezier(.34,1.56,.64,1) infinite;}
+  .hero-route .wp3 .wp-core{animation:corePop3 28s cubic-bezier(.34,1.56,.64,1) infinite;}
+  .hero-route .wp4 .wp-core{animation:corePop4 28s cubic-bezier(.34,1.56,.64,1) infinite;}
+  .hero-route .wp1 .wp-ring{animation:ringBurst1 28s ease-out infinite;}
+  .hero-route .wp2 .wp-ring{animation:ringBurst2 28s ease-out infinite;}
+  .hero-route .wp3 .wp-ring{animation:ringBurst3 28s ease-out infinite;}
+  .hero-route .wp4 .wp-ring{animation:ringBurst4 28s ease-out infinite;}
+  .hero-route .traveler-core{
+    fill:#fff6ec;
+    filter:drop-shadow(0 0 7px rgba(255,222,179,0.95));
+  }
+  .hero-route .traveler-halo{
+    fill:none;
+    stroke:rgba(255,230,204,0.65);
+    stroke-width:1.2;
+    transform-box:fill-box;transform-origin:center;
+    animation:haloPulse 2.4s ease-out infinite;
+  }
+  .hero-route .traveler{
+    opacity:0;
+    animation:travelerFade 28s ease-in-out infinite;
+  }
+  .hero-route .finish-flag{
+    opacity:0;
+    transform-box:fill-box;
+    transform-origin:bottom left;
+    animation:flagPop 28s cubic-bezier(.34,1.56,.64,1) infinite;
+  }
+  .hero-route .finish-flag .pole{stroke:rgba(255,255,255,0.92);stroke-width:2;stroke-linecap:round;}
+  .hero-route .finish-flag .cloth{
+    fill:url(#flagGrad);
+    stroke:rgba(255,255,255,0.55);
+    stroke-width:0.8;
+    filter:drop-shadow(0 0 7px rgba(240,164,121,0.65));
+    transform-box:fill-box;transform-origin:left center;
+    animation:flagWave 2.6s ease-in-out infinite;
+  }
+  .hero-route .spark{
+    fill:#ffe3c4;
+    transform-box:fill-box;transform-origin:center;
+    opacity:0;
+  }
+  .hero-route .spark.s1{animation:spark1 28s ease-out infinite;}
+  .hero-route .spark.s2{animation:spark2 28s ease-out infinite;}
+  .hero-route .spark.s3{animation:spark3 28s ease-out infinite;}
+  @keyframes routeFade{
+    0%{opacity:0;} 4%{opacity:1;} 90%{opacity:1;} 100%{opacity:0;}
+  }
+  @keyframes corePop{
+    0%,1.8%{opacity:0;transform:scale(0);}
+    6.5%{opacity:.9;transform:scale(1);}
+    100%{opacity:.9;transform:scale(1);}
+  }
+  @keyframes corePop2{
+    0%,28.3%{opacity:0;transform:scale(0);}
+    33%{opacity:.9;transform:scale(1);}
+    100%{opacity:.9;transform:scale(1);}
+  }
+  @keyframes corePop3{
+    0%,50%{opacity:0;transform:scale(0);}
+    54.7%{opacity:.9;transform:scale(1);}
+    100%{opacity:.9;transform:scale(1);}
+  }
+  @keyframes corePop4{
+    0%,67.6%{opacity:0;transform:scale(0);}
+    72.3%{opacity:.9;transform:scale(1);}
+    100%{opacity:.9;transform:scale(1);}
+  }
+  @keyframes ringBurst1{
+    0%,1.8%{opacity:0;transform:scale(.4);}
+    3%{opacity:.7;}
+    9%{opacity:0;transform:scale(2.6);}
+    100%{opacity:0;transform:scale(2.6);}
+  }
+  @keyframes ringBurst2{
+    0%,28.3%{opacity:0;transform:scale(.4);}
+    29.5%{opacity:.7;}
+    35.5%{opacity:0;transform:scale(2.6);}
+    100%{opacity:0;transform:scale(2.6);}
+  }
+  @keyframes ringBurst3{
+    0%,50%{opacity:0;transform:scale(.4);}
+    51.2%{opacity:.7;}
+    57.2%{opacity:0;transform:scale(2.6);}
+    100%{opacity:0;transform:scale(2.6);}
+  }
+  @keyframes ringBurst4{
+    0%,67.6%{opacity:0;transform:scale(.4);}
+    68.8%{opacity:.7;}
+    74.8%{opacity:0;transform:scale(2.6);}
+    100%{opacity:0;transform:scale(2.6);}
+  }
+  @keyframes haloPulse{
+    0%{opacity:.7;transform:scale(.6);}
+    70%{opacity:0;transform:scale(2.4);}
+    100%{opacity:0;transform:scale(2.4);}
+  }
+  @keyframes travelerFade{
+    0%,1.8%{opacity:0;}
+    5%{opacity:.95;}
+    81%{opacity:.95;}
+    85%{opacity:0;}
+    100%{opacity:0;}
+  }
+  @keyframes flagPop{
+    0%,81%{opacity:0;transform:scale(0) rotate(-10deg);}
+    84.5%{opacity:1;transform:scale(1.18) rotate(3deg);}
+    87.5%{transform:scale(.96) rotate(-1deg);}
+    89.5%{transform:scale(1) rotate(0deg);}
+    100%{opacity:1;transform:scale(1);}
+  }
+  @keyframes flagWave{
+    0%,100%{transform:skewY(0deg) scaleX(1);}
+    50%{transform:skewY(-3.5deg) scaleX(.96);}
+  }
+  @keyframes spark1{
+    0%,82%{opacity:0;transform:translate(0,0) scale(1);}
+    84%{opacity:.95;}
+    92%{opacity:0;transform:translate(-16px,-22px) scale(.3);}
+    100%{opacity:0;transform:translate(-16px,-22px) scale(.3);}
+  }
+  @keyframes spark2{
+    0%,82%{opacity:0;transform:translate(0,0) scale(1);}
+    84%{opacity:.95;}
+    92%{opacity:0;transform:translate(14px,-26px) scale(.3);}
+    100%{opacity:0;transform:translate(14px,-26px) scale(.3);}
+  }
+  @keyframes spark3{
+    0%,82%{opacity:0;transform:translate(0,0) scale(1);}
+    84.5%{opacity:.95;}
+    93%{opacity:0;transform:translate(24px,-10px) scale(.3);}
+    100%{opacity:0;transform:translate(24px,-10px) scale(.3);}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .hero-route{animation:none;opacity:0.4;}
+    .hero-route .trail-mask-path{animation:none;stroke-dashoffset:0;}
+    .hero-route .wp-core{animation:none;opacity:.7;transform:scale(1);}
+    .hero-route .wp-ring,.hero-route .spark{display:none;}
+    .hero-route .finish-flag{animation:none;opacity:0.7;transform:scale(1);}
+    .hero-route .finish-flag .cloth{animation:none;}
+    .hero-route .traveler{display:none;}
+  }
+  .hero-inner.glass{
+    max-width:500px;padding:26px clamp(20px,3.4vw,34px) 30px;margin-bottom:clamp(24px,6vw,52px);
+    box-shadow:0 30px 80px -20px rgba(201,113,74,0.35), inset 0 1px 0 rgba(255,255,255,0.3);
+  }
+  .hero h1{font-size:clamp(30px,4.4vw,46px);line-height:1.06;color:#fff;margin-top:14px;}
+  .hero-sub{margin-top:16px;font-size:clamp(15px,1.6vw,17px);color:rgba(255,255,255,0.88);max-width:50ch;}
+  .hero-stats{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px;}
+  .hero-stats span{
+    font-size:12px;letter-spacing:.04em;padding:7px 13px;border-radius:100px;
+    border:1px solid rgba(255,255,255,0.32);color:rgba(255,255,255,0.92);background:rgba(255,255,255,0.08);
+  }
+  .hero-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:26px;}
+  .hero-actions .phone{font-size:13.5px;color:rgba(255,255,255,0.82);text-decoration:none;}
+  .scroll-cue{
+    align-self:center;margin-bottom:20px;width:26px;height:40px;border:1.5px solid rgba(255,255,255,0.5);
+    border-radius:100px;position:relative;
+  }
+  .scroll-cue::before{
+    content:"";position:absolute;top:7px;left:50%;width:3px;height:8px;background:#fff;border-radius:4px;
+    transform:translateX(-50%);animation:scrollcue 1.8s infinite;
+  }
+  @keyframes scrollcue{0%{opacity:1;top:7px;}70%{opacity:0;top:20px;}100%{opacity:0;top:7px;}}
+
+  /* ===== PATH GLASS STRIP ===== */
+  .path-grid{display:grid;grid-template-columns:1fr;gap:14px;}
+  .path-card{
+    position:relative;border-radius:22px;overflow:hidden;min-height:200px;
+    display:flex;align-items:flex-end;background-size:cover;background-position:center;
+    box-shadow:0 18px 40px -22px rgba(28,26,23,0.35);
+  }
+  .path-card .pc-glass{
+    margin:12px;padding:16px 18px;border-radius:16px;width:calc(100% - 24px);
+    background:rgba(12,10,9,0.4);backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);
+    border:1px solid rgba(255,255,255,0.2);
+  }
+  .path-card .num{font-family:'Instrument Serif',serif;color:#f0a479;font-size:12px;letter-spacing:.08em;}
+  .path-card .t{margin-top:4px;font-size:16px;font-weight:600;color:#fff;}
+  .path-card .d{margin-top:4px;font-size:12.5px;color:rgba(255,255,255,0.78);line-height:1.5;}
+
+  /* ===== FOR WHOM ===== */
+  .whom-text{color:var(--ink-dim);font-size:16px;max-width:64ch;}
+  .whom-text strong{color:var(--ink);font-weight:600;}
+  .chip-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px;}
+  .chip-row span{
+    font-size:12.5px;padding:8px 15px;border-radius:100px;border:1px solid var(--line);
+    color:var(--ink-dim);background:var(--card);
+  }
+
+  /* ===== FEATURE PHOTO (glass card over photo) ===== */
+  .feature-photo{
+    position:relative;border-radius:var(--radius);overflow:hidden;
+    min-height:520px;display:flex;background-size:cover;background-position:center;
+    box-shadow:0 30px 70px -30px rgba(28,26,23,0.4);
+  }
+  .feature-photo::before{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(15,12,9,0.05) 30%, rgba(12,9,7,0.82) 100%);
+  }
+  .feature-photo{align-items:flex-end;}
+  .feature-photo.align-right{justify-content:flex-end;}
+  .fp-card{
+    position:relative;z-index:1;max-width:460px;margin:24px;padding:28px clamp(22px,4vw,34px) 32px;
+  }
+  .fp-card h2{font-size:clamp(24px,3.2vw,32px);color:#fff;margin-top:10px;}
+  .fp-card p{color:rgba(255,255,255,0.88);font-size:14.5px;margin-top:14px;}
+  .fp-quote{
+    margin-top:16px;padding:14px 16px;border-left:2px solid #f0a479;
+    background:rgba(255,255,255,0.08);border-radius:0 12px 12px 0;
+    font-family:'Instrument Serif',serif;font-style:italic;font-size:14px;color:#fbf3ea;line-height:1.5;
+  }
+  .fp-stat{
+    display:inline-flex;align-items:baseline;gap:8px;margin-top:16px;
+    font-family:'Instrument Serif',serif;font-size:26px;color:#f0a479;
+  }
+  .fp-stat small{font-family:'Plus Jakarta Sans',sans-serif;font-size:12.5px;color:rgba(255,255,255,0.75);}
+
+  /* ===== BENEFITS ===== */
+  .benefits-grid{display:grid;grid-template-columns:1fr;gap:14px;}
+  .benefit-card{padding:24px;border-radius:20px;}
+  .benefit-icon{
+    width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg, rgba(201,113,74,0.16), rgba(95,122,84,0.14));
+    margin-bottom:14px;transition:transform .3s ease;
+  }
+  .benefit-icon svg{width:20px;height:20px;stroke:var(--accent);fill:none;stroke-width:1.6;}
+  .benefit-card:hover .benefit-icon{transform:scale(1.1) rotate(-4deg);}
+  .benefit-card h3{font-family:'Instrument Serif',serif;font-weight:500;font-size:18px;margin-bottom:8px;color:var(--ink);}
+  .benefit-card p{margin:0;color:var(--ink-dim);font-size:14px;}
+
+  /* ===== TESTIMONIALS ===== */
+  .rev-grid{display:grid;grid-template-columns:1fr;gap:14px;}
+  .rev-card{padding:24px;border-radius:20px;display:flex;flex-direction:column;gap:14px;}
+  .rev-card p{margin:0;color:var(--ink-dim);font-size:14.5px;flex:1;}
+  .rev-name{display:flex;align-items:center;gap:10px;font-weight:600;font-size:13.5px;color:var(--ink);}
+  .rev-name .dot{
+    width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    display:flex;align-items:center;justify-content:center;font-family:'Instrument Serif',serif;color:#fff;font-size:13px;flex:none;
+  }
+
+  /* ===== PRICING ===== */
+  .pricing-grid{display:grid;grid-template-columns:1fr;gap:24px;}
+  .price-card{border-radius:var(--radius);padding:clamp(26px,4vw,32px);display:flex;flex-direction:column;}
+  .price-card.featured{border-color:rgba(201,113,74,0.35);box-shadow:0 26px 56px -26px rgba(201,113,74,0.35), 0 2px 10px rgba(28,26,23,0.05);position:relative;}
+  .price-card.featured::before{
+    content:"Популярный выбор";position:absolute;top:-12px;right:22px;z-index:2;
+    background:linear-gradient(135deg,#dc8a5f,var(--accent));color:#fff;
+    font-size:11px;font-weight:700;letter-spacing:.04em;padding:6px 13px;border-radius:100px;
+  }
+  .price-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;}
+  .price-name{font-family:'Instrument Serif',serif;font-size:21px;}
+  .price-amount{font-family:'Instrument Serif',serif;font-size:clamp(28px,4vw,36px);color:var(--accent);white-space:nowrap;}
+  .price-desc{margin-top:12px;color:var(--ink-dim);font-size:14px;}
+  .price-gift{
+    margin-top:16px;padding:11px 15px;border-radius:12px;
+    background:rgba(201,113,74,0.1);border:1px solid rgba(201,113,74,0.25);
+    font-size:13px;color:#8a4423;
+  }
+  .price-gift strong{color:#6b3319;}
+  .price-card .btn{margin-top:22px;width:100%;}
+
+  .disclaimer-box{border-radius:18px;padding:20px clamp(18px,4vw,28px);font-size:13px;color:var(--ink-mute);line-height:1.6;}
+  .disclaimer-box strong{color:var(--ink-dim);}
+
+  /* ===== CONTACT ===== */
+  .contact-grid{display:grid;grid-template-columns:1fr;gap:28px;}
+  .contact-info h2{font-size:clamp(24px,3.4vw,32px);margin-top:10px;}
+  .contact-info p{color:var(--ink-dim);font-size:14.5px;margin-top:12px;max-width:42ch;}
+  .contact-rows{margin-top:22px;display:flex;flex-direction:column;gap:12px;}
+  .contact-row{display:flex;align-items:center;gap:12px;font-size:14px;text-decoration:none;color:var(--ink-dim);padding-bottom:12px;border-bottom:1px solid var(--line);transition:color .2s ease;}
+  .contact-row:hover{color:var(--ink);}
+  .contact-row .ic{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;flex:none;background:var(--card);}
+  .contact-row .ic svg{width:15px;height:15px;stroke:var(--ink-dim);}
+
+  form.lead{display:flex;flex-direction:column;gap:13px;border-radius:var(--radius);padding:clamp(20px,4vw,28px);}
+  form.lead .field{display:flex;flex-direction:column;gap:7px;}
+  form.lead label{font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-mute);}
+  form.lead input, form.lead textarea{
+    background:rgba(28,26,23,0.035);border:1px solid var(--line);border-radius:10px;
+    padding:12px 13px;color:var(--ink);font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;outline:none;transition:border-color .2s ease, background .2s ease;
+  }
+  form.lead input:focus, form.lead textarea:focus{border-color:var(--accent);background:#fff;}
+  form.lead textarea{resize:vertical;min-height:80px;}
+  .consent{display:flex;align-items:flex-start;gap:9px;font-size:12px;color:var(--ink-mute);}
+  .consent input{width:15px;height:15px;margin-top:2px;flex:none;}
+  .form-note{font-size:12.5px;color:var(--accent-2);display:none;}
+  .form-note.show{display:block;}
+
+  footer{padding:32px var(--pad) 26px;display:flex;flex-direction:column;gap:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-mute);}
+  .footer-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center;}
+  .footer-social{display:flex;gap:10px;}
+  .footer-social a{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;text-decoration:none;background:var(--card);transition:border-color .2s ease;}
+  .footer-social a:hover{border-color:var(--accent);}
+  .footer-social svg{width:14px;height:14px;stroke:var(--ink-mute);}
+
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  @media (min-width:600px){
+    .benefits-grid{grid-template-columns:1fr 1fr;}
+    .rev-grid{grid-template-columns:1fr 1fr;}
+    .pricing-grid{grid-template-columns:1fr 1fr;}
+    .path-grid{grid-template-columns:repeat(3,1fr);}
+  }
+  @media (min-width:860px){
+    .nav-links{display:flex;}
+    .burger{display:none;}
+    .contact-grid{grid-template-columns:1.1fr 1fr;}
+  }
+  @media (max-width:859px){
+    .nav-links{display:none;}
+    .burger{display:flex;}
+  }
+  @media (max-width:480px){
+    .nav-cta{display:none;}
+  }
+  @media (min-width:1000px){
+    .benefits-grid{grid-template-columns:repeat(4,1fr);}
+  }
+</style>
+</head>
+<body>
+<div class="blob blob-a"></div>
+<div class="blob blob-b"></div>
+
+<div class="nav-wrap">
+  <header class="nav" id="siteNav">
+    <a href="#top" class="nav-logo"><b>Наталия</b><span>Кундалини-йога</span></a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#program">Программа</a></li>
+        <li><a href="#story">История</a></li>
+        <li><a href="#reviews">Отзывы</a></li>
+        <li><a href="#pricing">Тарифы</a></li>
+        <li><a href="#contact">Контакты</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <a href="#contact" class="btn btn-primary nav-cta" style="padding:11px 22px;font-size:13.5px;">Записаться</a>
+      <button class="burger" id="burgerBtn" aria-label="Меню"><span></span></button>
+    </div>
+  </header>
+</div>
+
+<div class="mobile-panel" id="mobilePanel">
+  <a href="#program">Программа</a>
+  <a href="#story">История</a>
+  <a href="#reviews">Отзывы</a>
+  <a href="#pricing">Тарифы</a>
+  <a href="#contact">Контакты</a>
+  <a href="#contact" class="btn btn-primary">Записаться</a>
+</div>
+
+<section class="hero" id="top">
+  <div class="hero-bg">
+    <svg class="hero-fallback" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2f5a7d"/>
+          <stop offset=".55" stop-color="#7e93a3"/>
+          <stop offset="1" stop-color="#d8b493"/>
+        </linearGradient>
+        <linearGradient id="farG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#8e9aa6"/><stop offset="1" stop-color="#5d6672"/>
+        </linearGradient>
+        <linearGradient id="midG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#6d6a63"/><stop offset="1" stop-color="#3f4142"/>
+        </linearGradient>
+        <linearGradient id="nearG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#33352f"/><stop offset="1" stop-color="#1b1c19"/>
+        </linearGradient>
+      </defs>
+      <rect width="1200" height="800" fill="url(#skyG)"/>
+      <circle cx="880" cy="150" r="52" fill="#ffe3c0" opacity=".55"/>
+      <path fill="url(#farG)" d="M0,430 L150,300 L250,370 L360,250 L470,360 L560,300 L660,390 L780,270 L900,380 L1020,310 L1120,390 L1200,340 L1200,800 L0,800 Z"/>
+      <path fill="#cfd6dc" opacity=".85" d="M360,250 L400,300 L380,312 L360,296 L340,314 L318,300 Z"/>
+      <path fill="#cfd6dc" opacity=".85" d="M780,270 L818,320 L800,330 L780,314 L760,332 L740,318 Z"/>
+      <path fill="url(#midG)" d="M0,520 L120,440 L240,510 L380,400 L520,505 L640,445 L780,530 L920,455 L1060,520 L1200,470 L1200,800 L0,800 Z"/>
+      <path fill="url(#nearG)" d="M0,640 L160,580 L320,635 L480,570 L640,640 L800,585 L960,645 L1120,595 L1200,625 L1200,800 L0,800 Z"/>
+    </svg>
+    <img src="https://images.pexels.com/videos/31617576/pexels-photo-31617576.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1800" alt="Итальянские Альпы" loading="eager" onerror="this.style.display='none'">
+    <video autoplay muted loop playsinline poster="https://images.pexels.com/videos/31617576/pexels-photo-31617576.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1800">
+      <source src="https://videos.pexels.com/video-files/31617576/13470857_2560_1440_25fps.mp4" type="video/mp4"
+        onerror="this.parentNode.style.display='none'">
+    </video>
+  </div>
+  <div class="hero-route" aria-hidden="true">
+    <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="trailGrad" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stop-color="#ffd9b8"/>
+          <stop offset=".55" stop-color="#f2a878"/>
+          <stop offset="1" stop-color="#fff3e6"/>
+        </linearGradient>
+        <linearGradient id="flagGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#e08a58"/>
+          <stop offset="1" stop-color="#c9714a"/>
+        </linearGradient>
+        <mask id="trailReveal" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="800">
+          <path class="trail-mask-path" pathLength="100" stroke-dashoffset="100"
+            d="M 265,635 C 380,630 480,624 600,615 C 700,607 740,573 800,520 C 848,477 890,452 940,430">
+            <animate attributeName="stroke-dashoffset" dur="28s" repeatCount="indefinite"
+              calcMode="linear" keyTimes="0;0.018;0.821;1" values="100;100;0;0"/>
+          </path>
+        </mask>
+      </defs>
+      <path class="trail-glow" mask="url(#trailReveal)"
+        d="M 265,635 C 380,630 480,624 600,615 C 700,607 740,573 800,520 C 848,477 890,452 940,430"/>
+      <path class="trail-dashed" mask="url(#trailReveal)"
+        d="M 265,635 C 380,630 480,624 600,615 C 700,607 740,573 800,520 C 848,477 890,452 940,430"/>
+      <g class="waypoint wp1">
+        <circle class="wp-ring" cx="265" cy="635" r="7"/>
+        <circle class="wp-core" cx="265" cy="635" r="4.5"/>
+      </g>
+      <g class="waypoint wp2">
+        <circle class="wp-ring" cx="600" cy="615" r="7"/>
+        <circle class="wp-core" cx="600" cy="615" r="4.5"/>
+      </g>
+      <g class="waypoint wp3">
+        <circle class="wp-ring" cx="800" cy="520" r="7"/>
+        <circle class="wp-core" cx="800" cy="520" r="4.5"/>
+      </g>
+      <g class="waypoint wp4">
+        <circle class="wp-ring" cx="890" cy="452" r="7"/>
+        <circle class="wp-core" cx="890" cy="452" r="4.5"/>
+      </g>
+      <g class="finish-flag">
+        <line class="pole" x1="940" y1="430" x2="940" y2="400"/>
+        <path class="cloth" d="M 940,400 Q 953,398.5 966,407.5 Q 953,412.5 940,415 Z"/>
+      </g>
+      <circle class="spark s1" cx="940" cy="412" r="2.2"/>
+      <circle class="spark s2" cx="942" cy="410" r="1.8"/>
+      <circle class="spark s3" cx="941" cy="414" r="1.5"/>
+      <g class="traveler">
+        <circle class="traveler-halo" r="7"/>
+        <circle class="traveler-core" r="3.6"/>
+        <animateMotion dur="28s" repeatCount="indefinite" calcMode="linear"
+          keyTimes="0;0.018;0.821;1" keyPoints="0;0;1;1"
+          path="M 265,635 C 380,630 480,624 600,615 C 700,607 740,573 800,520 C 848,477 890,452 940,430"/>
+      </g>
+    </svg>
+  </div>
+  <div class="hero-inner glass">
+    <span class="eyebrow" style="color:#f0a479;">Кундалини-йога · онлайн 1:1</span>
+    <h1>Здоровое пищеварение — счастливый Я</h1>
+    <p class="hero-sub">Индивидуальные занятия, которые возвращают телу лёгкость, а уму — спокойствие.</p>
+    <div class="hero-stats">
+      <span>6–13 занятий</span>
+      <span>90 минут</span>
+      <span>Zoom · 1:1</span>
+    </div>
+    <div class="hero-actions">
+      <a href="#contact" class="btn btn-primary">Записаться на консультацию</a>
+      <a href="tel:+393475551170" class="phone">+39 347 555 11 70</a>
+    </div>
+  </div>
+  <div class="scroll-cue"></div>
+</section>
+
+<section class="section-pad" id="program">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Как это устроено</span>
+      <h2>Три шага программы</h2>
+    </div>
+    <div class="path-grid">
+      <div class="path-card reveal" style="background-image:url('https://images.unsplash.com/photo-1516827003699-2880f453d93b?q=80&w=900&auto=format&fit=crop')">
+        <div class="pc-glass"><div class="num">01</div><div class="t">Знакомство</div><div class="d">Видеозвонок и рекомендации по питанию</div></div>
+      </div>
+      <div class="path-card reveal" style="background-image:url('https://images.unsplash.com/photo-1524863479829-916d8e77f114?q=80&w=900&auto=format&fit=crop')">
+        <div class="pc-glass"><div class="num">02</div><div class="t">Практика</div><div class="d">Крийя, дыхание, медитация, расслабление</div></div>
+      </div>
+      <div class="path-card reveal" style="background-image:url('https://images.unsplash.com/photo-1522075782449-e45a34f1ddfb?q=80&w=900&auto=format&fit=crop')">
+        <div class="pc-glass"><div class="num">03</div><div class="t">Поддержка</div><div class="d">Дневник наблюдений и связь перед каждым занятием</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad" style="padding-top:0;">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Кому подойдёт</span>
+      <h2>Эта программа для вас, если…</h2>
+    </div>
+    <p class="whom-text reveal">Вас беспокоят <strong>запоры, вздутие, изжога или диарея</strong>; у вас <strong>НЯК или болезнь Крона</strong>; не хватает энергии и накрывает <strong>тревога за здоровье</strong> — или вы просто хотите позаботиться о ЖКТ заранее.</p>
+    <div class="chip-row reveal">
+      <span>Пищеварение</span><span>Энергия</span><span>Тревога</span><span>Профилактика</span>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad" id="how" style="background:var(--bg-soft);">
+  <div class="container">
+    <div class="feature-photo reveal" style="background-image:url('https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=1400&auto=format&fit=crop')">
+      <div class="fp-card glass">
+        <span class="eyebrow" style="color:#f0a479;">Формат занятий</span>
+        <h2>Как проходят занятия</h2>
+        <p>Начинаем с видеозвонка и рекомендаций по питанию. Дальше — занятия 1:1 в Zoom: крийя, дыхание, медитация, расслабление. Ведём дневник наблюдений, я на связи перед каждой практикой.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad" id="story">
+  <div class="container">
+    <div class="feature-photo align-right reveal" style="background-image:url('https://images.unsplash.com/photo-1583873743670-6d60e445a7e2?q=80&w=1400&auto=format&fit=crop')">
+      <div class="fp-card glass">
+        <span class="eyebrow" style="color:#f0a479;">Личная история</span>
+        <h2>Мой путь к этой практике</h2>
+        <p>4 года назад мне диагностировали язвенный колит. Врач сказал: лекарства на всю жизнь, средства от болезни не существует. Я начала практиковать Кундалини-йогу — и через 10 месяцев кальпротектин (маркер воспаления кишечника) упал <strong style="color:#fff">с 328 до 52</strong>.</p>
+        <div class="fp-quote">«Единственное, что мы можем сделать, — смотреть, поможет ли лекарство держать вас в ремиссии», — сказал мне врач. Я решила, что это не единственный путь.</div>
+        <div class="fp-stat"><span class="stat-count" data-to="328">0</span> → <span class="stat-count" data-to="52">0</span> <small>кальпротектин за 10 месяцев практики</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad" id="benefits" style="background:var(--bg-soft);">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Результат</span>
+      <h2>Что вы получите</h2>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit-card surface reveal">
+        <div class="benefit-icon"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.4 8 2 4 6 4c2 0 3.5 1.2 4.5 2.7C11.5 5.2 13 4 15 4c4 0 5.6 4 4 7.7C19.5 16.4 12 21 12 21z" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Снизите стресс</h3><p>Уберёте стрессовую реакцию и вернёте баланс в кишечник.</p>
+      </div>
+      <div class="benefit-card surface reveal">
+        <div class="benefit-icon"><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="2.6"/><circle cx="16" cy="8" r="2"/><circle cx="14" cy="16" r="2.4"/><circle cx="7" cy="16" r="1.8"/></svg></div>
+        <h3>Разнообразнее микробиом</h3><p>Регулярная практика поддерживает здоровые штаммы бактерий.</p>
+      </div>
+      <div class="benefit-card surface reveal">
+        <div class="benefit-icon"><svg viewBox="0 0 24 24"><path d="M4 12c2-4 4-6 8-6s6 2 8 6c-2 4-4 6-8 6s-6-2-8-6z" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.2"/></svg></div>
+        <h3>Улучшите пищеварение</h3><p>Асаны массируют органы и улучшают кровообращение.</p>
+      </div>
+      <div class="benefit-card surface reveal">
+        <div class="benefit-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" stroke-linecap="round"/></svg></div>
+        <h3>Баланс 3-й чакры</h3><p>Направите энергию в центр огня — центр пищеварения.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad" id="reviews">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Отзывы</span>
+      <h2>Что говорят ученицы</h2>
+    </div>
+    <div class="rev-grid">
+      <div class="rev-card surface reveal">
+        <p>«После практики почувствовала прилив сил и лёгкость во всём теле. Спасибо за позитивную энергию!»</p>
+        <div class="rev-name"><span class="dot">Т</span>Татьяна П.</div>
+      </div>
+      <div class="rev-card surface reveal">
+        <p>«Впервые участвовала в такой практике — очень актуальная для меня тема. Было прекрасно.»</p>
+        <div class="rev-name"><span class="dot">Е</span>Елена Т.</div>
+      </div>
+      <div class="rev-card surface reveal">
+        <p>«Важная практика, особенно для женщин. Эффект почувствовала уже во время занятия.»</p>
+        <div class="rev-name"><span class="dot">М</span>Марина Р.</div>
+      </div>
+      <div class="rev-card surface reveal">
+        <p>«Первый осознанный опыт в этой области — и невероятно ценный. Удивительно, сколько всего открывается.»</p>
+        <div class="rev-name"><span class="dot">И</span>Ирина П.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad" id="pricing" style="background:var(--bg-soft);">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Тарифы</span>
+      <h2>Выберите свой пакет</h2>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card surface reveal">
+        <div class="price-top"><span class="price-name">1 месяц</span><span class="price-amount">€150</span></div>
+        <p class="price-desc">6 занятий по 90 минут: крийя, дыхание, медитация, расслабление.</p>
+        <div class="price-gift"><strong>Подарок:</strong> 1 дыхательная практика (30 минут)</div>
+        <a href="#contact" class="btn btn-ghost">Выбрать пакет</a>
+      </div>
+      <div class="price-card surface featured reveal">
+        <div class="price-top"><span class="price-name">2 месяца</span><span class="price-amount">€320</span></div>
+        <p class="price-desc">13 занятий по 90 минут: крийя, дыхание, медитация, расслабление.</p>
+        <div class="price-gift"><strong>Подарок:</strong> 2 дыхательные практики (по 30 минут)</div>
+        <a href="#contact" class="btn btn-primary">Выбрать пакет</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad" style="padding-top:0;">
+  <div class="container">
+    <div class="disclaimer-box surface reveal">
+      <strong>Важно:</strong> это не панацея и не замена основному лечению — но мощный инструмент трансформации, если вы готовы попробовать.
+    </div>
+  </div>
+</section>
+
+<section class="section-pad" id="contact" style="background:var(--bg-soft);">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <span class="eyebrow">Контакты</span>
+        <h2>Буду рада ответить на ваши вопросы</h2>
+        <p>Наталия — учитель Кундалини-йоги и организатор йога-трекинг-туров.</p>
+        <div class="contact-rows">
+          <a class="contact-row" href="tel:+393475551170">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.9 21 3 13.1 3 3.6c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg></span>
+            +39 347 555 11 70
+          </a>
+          <a class="contact-row" href="mailto:yogatrekkingitaly@gmail.com">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M3 5h18v14H3z"/><path d="M3 5l9 7 9-7"/></svg></span>
+            yogatrekkingitaly@gmail.com
+          </a>
+          <a class="contact-row" href="https://www.instagram.com/imnatalev/" target="_blank" rel="noopener">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg></span>
+            instagram.com/imnatalev
+          </a>
+          <a class="contact-row" href="https://t.me/kundaliniyoga4us" target="_blank" rel="noopener">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M21 4L2.5 11.2c-.7.3-.7 1.3.1 1.5l4.6 1.4 1.7 5.6c.2.7 1.1.9 1.6.3l2.5-2.7 4.7 3.5c.6.5 1.5.1 1.7-.6L22.7 4.9c.2-.8-.6-1.4-1.3-1z"/></svg></span>
+            t.me/kundaliniyoga4us
+          </a>
+        </div>
+      </div>
+      <form class="lead surface reveal" id="leadForm">
+        <div class="field"><label for="fname">Имя</label><input type="text" id="fname" name="name" placeholder="Как к вам обращаться" required></div>
+        <div class="field"><label for="fcontact">Телефон или email</label><input type="text" id="fcontact" name="contact" placeholder="Куда прислать ответ" required></div>
+        <div class="field"><label for="fmsg">Сообщение</label><textarea id="fmsg" name="message" placeholder="Коротко о вашей ситуации"></textarea></div>
+        <label class="consent"><input type="checkbox" required><span>Согласен(а) с условиями обработки данных</span></label>
+        <button type="submit" class="btn btn-primary">Отправить заявку</button>
+        <div class="form-note" id="formNote">Спасибо! Наталия свяжется с вами в ближайшее время.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-row">
+    <span>© 2026 Наталия · «Здоровое пищеварение — счастливый Я»</span>
+    <div class="footer-social">
+      <a href="https://m.facebook.com/yogatrekingitalytours" target="_blank" rel="noopener" aria-label="Facebook">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M14 9h3V6h-3c-1.7 0-3 1.3-3 3v2H9v3h2v6h3v-6h3l1-3h-4V9c0-.6.4-1 1-1z"/></svg>
+      </a>
+      <a href="https://www.instagram.com/imnatalev/" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg>
+      </a>
+      <a href="https://t.me/kundaliniyoga4us" target="_blank" rel="noopener" aria-label="Telegram">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M21 4L2.5 11.2c-.7.3-.7 1.3.1 1.5l4.6 1.4 1.7 5.6c.2.7 1.1.9 1.6.3l2.5-2.7 4.7 3.5c.6.5 1.5.1 1.7-.6L22.7 4.9c.2-.8-.6-1.4-1.3-1z"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  var navEl = document.getElementById('siteNav');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 40){ navEl.classList.add('scrolled'); }
+    else { navEl.classList.remove('scrolled'); }
+  });
+  var burger = document.getElementById('burgerBtn');
+  var panel = document.getElementById('mobilePanel');
+  burger.addEventListener('click', function(){ panel.classList.toggle('open'); });
+  panel.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ panel.classList.remove('open'); });
+  });
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  var counters = document.querySelectorAll('.stat-count');
+  var countIo = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting) return;
+      var el = e.target;
+      var to = parseInt(el.dataset.to, 10);
+      var start = null;
+      var duration = 1400;
+      function step(ts){
+        if(!start) start = ts;
+        var progress = Math.min((ts - start) / duration, 1);
+        var eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.round(eased * to);
+        if(progress < 1){ requestAnimationFrame(step); }
+      }
+      requestAnimationFrame(step);
+      countIo.unobserve(el);
+    });
+  }, {threshold:0.4});
+  counters.forEach(function(el){ countIo.observe(el); });
+  var form = document.getElementById('leadForm');
+  var note = document.getElementById('formNote');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    note.classList.add('show');
+    form.reset();
+  });
+</script>
+</body>
+</html>
